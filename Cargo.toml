@@ -1,0 +1,63 @@
+[package]
+name = "brisa"
+version = "0.1.0"
+edition = "2024"
+description = "Control de ventiladores, monitor del sistema y luces RGB sincronizadas para Windows"
+repository = "https://github.com/pierocarrion/Brisa"
+readme = "README.md"
+keywords = ["fan-control", "windows", "rgb", "hardware-monitor", "temperature"]
+categories = ["hardware-support", "gui"]
+publish = false
+
+[[bin]]
+name = "brisa"
+path = "src/main.rs"
+
+[dependencies]
+egui = { version = "0.38", default-features = false }
+egui-winit = { version = "0.38", default-features = false }
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libloading = "0.9"
+windows-sys = { version = "0.61", features = [
+  "Wdk_System_SystemInformation",
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Com",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_IO",
+  "Win32_System_Ioctl",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Performance",
+  "Win32_System_Power",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Registry",
+  "Win32_System_SystemInformation",
+  "Win32_System_SystemServices",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1
+panic = "abort" # un fallo debe cerrar el proceso para que actúe el vigilante
+[profile.dev.package."*"]
+opt-level = 3
+
+# Como la final, pero admite `--prueba`: una copia que convive con la Brisa en uso.
+[profile.prueba]
+inherits = "release"
+debug-assertions = true
+lto = "thin"

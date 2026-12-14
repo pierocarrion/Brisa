@@ -1,0 +1,7 @@
+/target
+# Rutas de cada equipo: se crea con scripts/preparar.ps1
+/.cargo/config.toml
+# Su licencia no permite redistribuirla: la descarga scripts/preparar.ps1
+/vendor/corsair/*.dll
+*.exe
+*.pdb

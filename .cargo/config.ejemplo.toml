@@ -1,0 +1,9 @@
+# Plantilla. `scripts/preparar.ps1` crea `.cargo/config.toml` a partir de este archivo, con las
+# rutas de tu equipo. Ese archivo es local y no se sube al repositorio.
+[build]
+# Fuera del proyecto: si la carpeta está en OneDrive, evita sincronizar cientos de MB.
+target-dir = "{USUARIO}/.cargo/targets/fans"
+rustflags = [
+  "-C", "dlltool={W64DEVKIT}/bin/dlltool.exe",
+  "-C", "link-self-contained=yes",
+]
